@@ -1,0 +1,129 @@
+:root {
+    --color-fondo: #f4f4f9;
+    --color-primario: #0077ff;
+    --color-secundario: #f9b233;
+    --color-texto: #222;
+    --color-ganador: #c8f7c5;
+    --color-eliminado: #f8d7da;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+header {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+    color: white;
+    padding: 15px;
+    border-bottom: 4px solid #004bb7;
+}
+
+h1 {
+    margin: 0;
+}
+
+#controles {
+    margin: 20px;
+}
+
+#controles input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+#controles button {
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+#controles button:hover {
+    background: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 90%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+tr.ganador {
+    background: var(--color-ganador) !important;
+    font-weight: bold;
+    transition: background 0.5s;
+}
+
+tr.eliminado {
+    background: var(--color-eliminado) !important;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+footer {
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* ==== Colores adicionales para etapa 3 ==== */
+tr.partida-ganada {
+    background: #b4e1b3 !important;
+}
+
+tr.partida-perdida {
+    background: #f6c7c7 !important;
+}
+
+.tabla-partidas {
+    margin: 20px auto;
+    width: 90%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tabla-partidas th,
+.tabla-partidas td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    font-size: 0.9em;
+}
+
+.tabla-partidas tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+#tablaPartidas caption {
+    font-weight: bold;
+    padding: 10px;
+    color: var(--color-primario);
+}
