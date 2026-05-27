@@ -1,340 +1,165 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Torneo Clash Royale - Tecnológico de Comitán</title>
-    <style>
-        /* ===== Fondo principal ===== */
-        body {
-            font-family: "Segoe UI", sans-serif;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            background: url('https://i1.wp.com/rugren.es/wp-content/uploads/2023/07/Rugren.es-Post-23-07-02-Imagen-1.jpg?fit=1920%2C1080&ssl=1') no-repeat center center fixed;
-            background-size: cover;
-            color: white;
-            text-align: center;
-        }
-
-        /* Overlay para mejorar lectura */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: -1;
-        }
-
-        h1,
-        h2 {
-            margin: 0;
-            padding: 5px;
-            text-shadow: 2px 2px 5px black;
-        }
-
-        select,
-        button {
-            margin: 10px;
-            padding: 6px 12px;
-            font-size: 15px;
-            border-radius: 5px;
-            border: none;
-        }
-
-        button {
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        input {
-            margin: 10px;
-            padding: 6px 12px;
-            font-size: 15px;
-            border-radius: 5px;
-            border: none;
-        }
-
-        #eliminarJugadorBtn {
-            background: #dc3545;
-            color: white;
-        }
-
-        #btn-agregar {
-            background: #3204a5;
-            color: white;
-        }
-
-        #reiniciarBtn {
-            background: #6c757d;
-            color: white;
-        }
-
-        #cerrarModal {
-            background: #004aad;
-            color: white;
-        }
-
-        /* Tabla estilizada sobre el fondo */
-        table {
-            width: 95%;
-            max-width: 1000px;
-            margin: 20px auto;
-            border-collapse: collapse;
-            background: rgba(0, 0, 0, 0.6);
-            color: white;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        th,
-        td {
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px;
-            text-align: left;
-        }
-
-        th {
-            background-color: rgba(0, 0, 128, 0.8);
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .ganador {
-            background-color: rgba(0, 255, 0, 0.6) !important;
-            color: black;
-        }
-
-        .perdedor {
-            background-color: rgba(255, 0, 0, 0.6) !important;
-            color: black;
-        }
-
-        .seleccionado {
-            background-color: rgba(0, 123, 255, 0.6) !important;
-        }
-
-        /* Modal de ganador */
-        #modalGanador {
-            display: none;
-            position: fixed;
-            z-index: 10;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-        }
-
-        #modalContenido {
-            background: rgba(255, 255, 255, 0.95);
-            color: black;
-            width: 400px;
-            margin: 100px auto;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        #modalContenido h2,
-        #modalContenido h3 {
-            color: #004aad;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneo Clash Royale - Tecnológico de Comitán</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-    <h1>Aniversario 41 del Tecnológico de Comitán</h1>
-    <h2>Torneo de Videojuegos - Clash Royale</h2>
+  <div class="stars-bg"></div>
+  <div class="overlay-bg"></div>
 
-    <input type="text" id="nuevo-jugador" placeholder="Nombre completo">
-    <button id="btn-agregar">Agregar Jugador</button>
-    <select id="faseSelect">
-        <option value="inicio">Inicio</option>
-        <option value="fase2">Fase 2</option>
-        <option value="fase3">Fase 3</option>
-        <option value="fase4">Fase 4</option>
-        <option value="final">Final</option>
-    </select>
-
-    <button id="eliminarJugadorBtn">Eliminar Jugador</button>
-    <button id="reiniciarBtn">🔁 Reiniciar Torneo</button>
-
-    <table id="tablaJugadores">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Jugador</th>
-                <th>Ganó</th>
-                <th>Perdió</th>
-                <th>Etapa</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
-    <div id="modalGanador">
-        <div id="modalContenido">
-            <h2>Aniversario 41 del Tecnológico de Comitán</h2>
-            <h3>Torneo de Videojuegos - Clash Royale</h3>
-            <p id="ganadorNombre"></p>
-            <button id="cerrarModal">Cerrar</button>
-        </div>
+  <header class="header-torneo">
+    <div class="crown-left">👑</div>
+    <div class="header-text">
+      <h1>⚔️ TORNEO CLASH ROYALE ⚔️</h1>
+      <h2>EL DESAFÍO REAL · TECNOLÓGICO DE COMITÁN</h2>
+      <p class="subtitulo">🏆 Aniversario 41 · Batalla de la Comunidad en la Arena 🏆</p>
     </div>
+    <div class="crown-right">👑</div>
+  </header>
 
-    <script>
-        const jugadoresBase = [
-            "EDUARDO JOAQUIN GOMEZ LOPEZ", "CRISTIAN YORDI SOLORZANO HERNANDEZ",
-            "DANIEL DE JESUS MONTOYA PEREZ", "ANGEL ALEXIS VAZQUEZ ARGÜELLO",
-            "BRIAN JEREMY SALAZAR SANCHEZ", "JOSE FERNANDO LOPEZ GOMEZ",
-            "EDOUARD MANUEL SANCHEZ GONZALEZ", "MOISES ALEJANDRO JIMENEZ RAMOS",
-            "KEVIN RICARDO DIAZ HERRERA", "JOSE RICARDO HERNANDEZ LOPEZ",
-            "ANGEL RAFAEL LOPEZ LOPEZ", "FABIAN ALBERTO BACILIO ALBORES",
-            "DAVID ALEJANDRO HERRERA MORALES", "RENE EMMANUEL LOPEZ DOMINGUEZ",
-            "UBER DAVID JIMENEZ VAZQUEZ", "DIEGO FERNANDO OCAMPO GONZALEZ",
-            "JUAN PABLO GONZALEZ DEL CARPIO", "FRANCISCO EMMANUEL GONZALEZ MORENO",
-            "EDGAR IVAN GARCIA PACHECO", "DENILSON DE LEON MEDINA",
-            "MARIO ALBERTO HERNANDEZ MARTINEZ", "JUAN DANIEL GARCIA SANTIZ",
-            "HUGO ANTONIO OCAMPO ALFARO",
-            "JOSE LUIS ESPINOSA VELAZQUEZ",
-            "DOMINIC ALVARADO CORDOBA",
-            "CARLOS DAVID AGUILAR HERNANDEZ",
-            "DANEL VILLATORO RAMIREZ",
-            "JOSE EDUARDO  VAZQUEZ GOMEZ",
-            "EMILIO MORENO TRUJILLO",
-            "ANGEL ESTEBAN JIMENEZ GOMEZ",
-            "PABLO DAVID AGUILAR HERNANDEZ"
-        ];
+  <!-- Panel de controles -->
+  <div class="panel-controles">
+    <div class="input-group">
+      <div class="field-wrap">
+        <input type="text" id="nuevo-jugador" placeholder="👤 Nombre completo del jugador" autocomplete="off">
+        <span class="field-error" id="err-nombre"></span>
+      </div>
+      <div class="field-wrap">
+        <input type="text" id="nuevo-user" placeholder="🏷️ Tag / Usuario Clash Royale" autocomplete="off">
+        <span class="field-error" id="err-user"></span>
+      </div>
+      <button id="btn-agregar">⚔️ Agregar Jugador</button>
+    </div>
+    <div class="btn-group">
+      <select id="faseSelect">
+        <option value="fase1">⚔️ Fase 1</option>
+        <option value="fase2">🛡️ Fase 2</option>
+        <option value="fase3">🏆 Fase 3 – Puntos</option>
+        <option value="fase4">⚡ Semifinal</option>
+        <option value="final">👑 Gran Final</option>
+      </select>
+      <button id="eliminarJugadorBtn" class="btn-danger">🗑️ Eliminar</button>
+      <button id="reiniciarBtn" class="btn-secondary">🔁 Reiniciar</button>
+    </div>
+  </div>
 
-        document.getElementById('btn-agregar').addEventListener("click", agregarJugador);
-        function agregarJugador() {
-            let nombre = document.getElementById('nuevo-jugador').value.trim();
-            if (nombre !== "") {
-                nombre = nombre.toUpperCase();
-                const nuevo = {
-                    id: jugadores.length + 1,
-                    nombre: nombre,
-                    etapa: "inicio",
-                    resultado: null
-                };
+  <!-- Contenedor Fase 1 y 2 (tabla clásica) -->
+  <div id="contenedor-clasico">
+    <table id="tablaJugadores">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>User</th>
+          <th>Ganó</th>
+          <th>Perdió</th>
+          <th>Etapa</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
-                jugadores.push(nuevo);
-                guardarDatos();
-                renderTabla();
-                document.getElementById('nuevo-jugador').value = "";
-            } else {
-                alert('Ingresa un nombre, antes de agregar.');
-                return;
-            }
+  <!-- Contenedor Fase 3 – Tabla de Puntos (activa) -->
+  <div id="contenedor-fase3" style="display:none;">
+    <div class="fase3-header">
+      <div class="partidos-config">
+        <label for="numPartidos">🎮 Número de partidos:</label>
+        <input type="number" id="numPartidos" min="1" max="20" value="4" placeholder="N">
+        <button id="btn-generar-partidos" class="btn-gold">⚡ Generar Tabla</button>
+      </div>
+      <div class="leyenda">
+        <span class="leyenda-item">👑 = 1 (Victoria)</span>
+        <span class="leyenda-item">💀 = 0 (Derrota)</span>
+      </div>
+      <button id="btn-finalizar-fase3" class="btn-finalizar">🏁 Finalizar Fase 3</button>
+    </div>
+    <div id="tabla-fase3-wrap"></div>
+  </div>
 
-        }
+  <!-- Historial de Fase 3 (solo lectura, siempre visible desde fase4 en adelante) -->
+  <div id="contenedor-historial-f3" style="display:none;">
+    <div class="historial-header">
+      <span class="historial-badge">📋 HISTORIAL – FASE 3</span>
+      <span class="historial-sub">Solo lectura · Resultados finales</span>
+    </div>
+    <div id="tabla-historial-f3-wrap"></div>
+  </div>
 
-        let jugadores = JSON.parse(localStorage.getItem("jugadores")) || jugadoresBase.map((j, i) => ({
-            id: i + 1,
-            nombre: j,
-            etapa: "inicio",
-            resultado: null
-        }));
+  <!-- Contenedor Fase 4 Semifinal -->
+  <div id="contenedor-fase4" style="display:none;">
+    <table id="tablaFase4">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>User</th>
+          <th>Ganó</th>
+          <th>Perdió</th>
+          <th>Etapa</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
-        const tabla = document.querySelector("#tablaJugadores tbody");
-        const faseSelect = document.getElementById("faseSelect");
-        const modal = document.getElementById("modalGanador");
-        const ganadorNombre = document.getElementById("ganadorNombre");
-        let jugadorSeleccionado = null;
+  <!-- Contenedor Final -->
+  <div id="contenedor-final" style="display:none;">
+    <table id="tablaFinal">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>User</th>
+          <th>Ganó</th>
+          <th>Perdió</th>
+          <th>Etapa</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
-        function renderTabla() {
-            tabla.innerHTML = "";
-            const fase = faseSelect.value;
-            const filtrados = jugadores.filter(j => j.etapa === fase);
+  <!-- ===== MODALES ===== -->
 
-            filtrados.forEach(j => {
-                const tr = document.createElement("tr");
-                tr.innerHTML = `<td>${j.id}</td><td>${j.nombre}</td>
-      <td><input type="radio" name="resultado${j.id}" class="gano"></td>
-      <td><input type="radio" name="resultado${j.id}" class="perdio"></td>
-      <td>${j.etapa}</td>`;
-                tabla.appendChild(tr);
+  <!-- Modal genérico clasificados -->
+  <div id="modalClasificados" class="modal-clash">
+    <div class="modal-clash-inner">
+      <div class="modal-clash-header">
+        <span class="modal-crown">👑</span>
+        <h2 id="modalClasTitle">¡CLASIFICADOS!</h2>
+        <span class="modal-crown">👑</span>
+      </div>
+      <p id="modalClasSubtitle" class="modal-subtitle"></p>
+      <ul id="modalClasLista" class="modal-lista"></ul>
+      <button id="cerrarModalClas" class="btn-modal-clash">⚔️ Continuar</button>
+    </div>
+  </div>
 
-                const gano = tr.querySelector(".gano");
-                const perdio = tr.querySelector(".perdio");
-                gano.checked = j.resultado === "ganador";
-                perdio.checked = j.resultado === "perdedor";
+  <!-- Modal Campeón Final -->
+  <div id="modalCampeon" class="modal-clash modal-campeon">
+    <div class="modal-clash-inner campeon-inner">
+      <div class="confetti-container" id="confettiContainer"></div>
+      <div class="modal-clash-header">
+        <span class="modal-crown big">👑</span>
+      </div>
+      <h2 class="campeon-title">¡¡ CAMPEÓN !!</h2>
+      <h3 class="inst-title">Aniversario 41 · Tecnológico de Comitán</h3>
+      <p class="inst-sub">Torneo de Videojuegos · Clash Royale</p>
+      <div class="campeon-card">
+        <div class="campeon-avatar">👤</div>
+        <p id="campeonNombre" class="campeon-nombre"></p>
+        <p id="campeonUser" class="campeon-user"></p>
+      </div>
+      <button id="cerrarModalCampeon" class="btn-modal-clash btn-campeon">🏆 ¡Gloria Eterna!</button>
+    </div>
+  </div>
 
-                tr.classList.remove("ganador", "perdedor", "seleccionado");
-                if (j.resultado === "ganador") tr.classList.add("ganador");
-                if (j.resultado === "perdedor") tr.classList.add("perdedor");
-
-                tr.addEventListener("click", () => {
-                    document.querySelectorAll("tr").forEach(r => r.classList.remove("seleccionado"));
-                    tr.classList.add("seleccionado");
-                    jugadorSeleccionado = j;
-                });
-
-                gano.addEventListener("change", () => actualizarResultado(j.id, "ganador"));
-                perdio.addEventListener("change", () => actualizarResultado(j.id, "perdedor"));
-            });
-            guardarDatos();
-        }
-
-        function actualizarResultado(id, resultado) {
-            const jugador = jugadores.find(j => j.id === id);
-            jugador.resultado = resultado;
-            avanzarEtapa(jugador);
-            renderTabla();
-        }
-
-        function avanzarEtapa(jugador) {
-            const fases = ["inicio", "fase2", "fase3", "fase4", "final"];
-            if (jugador.resultado === "ganador") {
-                const idx = fases.indexOf(jugador.etapa);
-                if (idx < fases.length - 1) { jugador.etapa = fases[idx + 1]; jugador.resultado = null; }
-                else { mostrarGanador(jugador.nombre); }
-            }
-            guardarDatos();
-        }
-
-        function mostrarGanador(nombre) {
-            ganadorNombre.textContent = "Ganador: " + nombre;
-            modal.style.display = "block";
-        }
-
-        document.getElementById("cerrarModal").addEventListener("click", () => { modal.style.display = "none"; });
-
-        document.getElementById("eliminarJugadorBtn").addEventListener("click", () => {
-            if (faseSelect.value !== "inicio") { alert("Solo puedes eliminar jugadores en la etapa 'Inicio'."); return; }
-            if (!jugadorSeleccionado) { alert("Selecciona un jugador para eliminar."); return; }
-            if (confirm(`¿Seguro que deseas eliminar a ${jugadorSeleccionado.nombre}?`)) {
-                jugadores = jugadores.filter(j => j.id !== jugadorSeleccionado.id);
-                jugadorSeleccionado = null;
-                guardarDatos();
-                renderTabla();
-            }
-        });
-
-        document.getElementById("reiniciarBtn").addEventListener("click", () => {
-            if (confirm("⚠️ ¿Deseas reiniciar todo el torneo? Se perderá todo el avance.")) {
-                localStorage.removeItem("jugadores");
-                jugadores = jugadoresBase.map((j, i) => ({ id: i + 1, nombre: j, etapa: "inicio", resultado: null }));
-                jugadorSeleccionado = null;
-                modal.style.display = "none";
-                guardarDatos();
-                renderTabla();
-            }
-        });
-
-        function guardarDatos() { localStorage.setItem("jugadores", JSON.stringify(jugadores)); }
-
-        faseSelect.addEventListener("change", renderTabla);
-        renderTabla();
-    </script>
+  <script src="script.js"></script>
 </body>
-
 </html>
