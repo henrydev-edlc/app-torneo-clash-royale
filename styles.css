@@ -334,7 +334,7 @@ input[type="radio"] {
 
 /* Tabla fase 3 */
 #tabla-fase3-wrap table,
-#tabla-historial-f3-wrap table { max-width: 1100px; }
+#tabla-fase3-hist-wrap table { max-width: 1100px; }
 
 .celda-partido input {
   width: 52px;
@@ -414,17 +414,17 @@ input[type="radio"] {
 }
 
 /* Tabla historial deshabilitada: tono opaco */
-#tabla-historial-f3-wrap table {
+#tabla-fase3-hist-wrap table {
   opacity: 0.72;
   border-color: rgba(245,197,24,0.15);
 }
 
-#tabla-historial-f3-wrap thead th {
+#tabla-fase3-hist-wrap thead th {
   background: linear-gradient(135deg, rgba(20,20,40,0.95), rgba(30,30,60,0.9));
   color: rgba(255,220,60,0.7);
 }
 
-#tabla-historial-f3-wrap input[disabled] {
+#tabla-fase3-hist-wrap input[disabled] {
   background: rgba(0,0,0,0.4);
   color: rgba(255,255,255,0.5);
   border-color: rgba(255,255,255,0.1);
@@ -634,6 +634,74 @@ input[type="radio"] {
 @keyframes confetti-fall {
   0%   { transform: translateY(0) rotateZ(0); opacity: 1; }
   100% { transform: translateY(400px) rotateZ(720deg); opacity: 0; }
+}
+
+
+/* ===== SCROLL UNIVERSAL – máx 10 filas visibles ===== */
+/* Técnica: wrapper div con overflow-y + sticky thead dentro de la tabla.
+   NO se toca display de thead/tbody para no romper el layout de columnas. */
+
+.tabla-scroll-wrap {
+  width: 95%;
+  max-width: 1000px;
+  margin: 0 auto 20px;
+  max-height: 456px;          /* thead ~38px + 10 filas × 38px + 2px borde */
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(245,197,24,0.3);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 30px rgba(0,74,173,0.2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dark) rgba(0,0,0,0.3);
+}
+
+/* Tabla dentro del wrapper: quita su propio margen/borde/radius */
+.tabla-scroll-wrap table {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* thead sticky para que el encabezado no se vaya al hacer scroll */
+.tabla-scroll-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ===== FASE 3 – tabla de ancho variable ===== */
+.tabla-scroll-wrap.fase3-wrap {
+  max-width: 1200px;
+  overflow-x: auto;
+}
+
+/* Inputs de partido no deben dilatar las celdas */
+.tabla-scroll-wrap .celda-partido {
+  min-width: 70px;
+  width: 70px;
+}
+.tabla-scroll-wrap .celda-partido input {
+  width: 50px;
+  min-width: 50px;
+  box-sizing: border-box;
+}
+
+/* ===== FILA CAMPEÓN EN GRAN FINAL ===== */
+tbody tr.campeon-final {
+  background: linear-gradient(135deg,
+    rgba(39,174,96,0.55) 0%,
+    rgba(22,130,65,0.65) 100%) !important;
+  border-left: 4px solid #1eff8e;
+  box-shadow: inset 0 0 18px rgba(39,255,120,0.15);
+}
+tbody tr.campeon-final td {
+  color: #d4ffe8 !important;
+  text-shadow: 0 0 8px rgba(39,255,120,0.4);
+  font-weight: 700;
 }
 
 /* ===== SCROLLBAR ===== */
