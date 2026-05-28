@@ -48,29 +48,29 @@
     </div>
   </div>
 
-  <!-- Contenedor Fase 1 y 2 (tabla clásica) -->
-  <div id="contenedor-clasico">
-    <table id="tablaJugadores">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Jugador</th>
-          <th>User</th>
-          <th>Ganó</th>
-          <th>Perdió</th>
-          <th>Etapa</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <!-- ══ VISTAS ══════════════════════════════════════════════ -->
+
+  <!-- Vista: Fase 1 y 2 -->
+  <div id="vista-clasica" class="vista" style="display:none;">
+    <div class="tabla-scroll-wrap">
+      <table id="tablaJugadores">
+        <thead>
+          <tr>
+            <th>#</th><th>Jugador</th><th>User</th>
+            <th>Ganó</th><th>Perdió</th><th>Etapa</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- Contenedor Fase 3 – Tabla de Puntos (activa) -->
-  <div id="contenedor-fase3" style="display:none;">
+  <!-- Vista: Fase 3 activa (editable) -->
+  <div id="vista-fase3" class="vista" style="display:none;">
     <div class="fase3-header">
       <div class="partidos-config">
         <label for="numPartidos">🎮 Número de partidos:</label>
-        <input type="number" id="numPartidos" min="1" max="20" value="4" placeholder="N">
+        <input type="number" id="numPartidos" min="1" max="20" value="4">
         <button id="btn-generar-partidos" class="btn-gold">⚡ Generar Tabla</button>
       </div>
       <div class="leyenda">
@@ -79,55 +79,53 @@
       </div>
       <button id="btn-finalizar-fase3" class="btn-finalizar">🏁 Finalizar Fase 3</button>
     </div>
+    <!-- El JS inyecta aquí: <div class="tabla-scroll-wrap fase3-wrap"><table>…</table></div> -->
     <div id="tabla-fase3-wrap"></div>
   </div>
 
-  <!-- Historial de Fase 3 (solo lectura, siempre visible desde fase4 en adelante) -->
-  <div id="contenedor-historial-f3" style="display:none;">
+  <!-- Vista: Fase 3 historial (solo lectura) -->
+  <div id="vista-fase3-hist" class="vista" style="display:none;">
     <div class="historial-header">
       <span class="historial-badge">📋 HISTORIAL – FASE 3</span>
-      <span class="historial-sub">Solo lectura · Resultados finales</span>
+      <span class="historial-sub">Solo lectura · Resultados finales guardados</span>
     </div>
-    <div id="tabla-historial-f3-wrap"></div>
+    <!-- El JS inyecta aquí: <div class="tabla-scroll-wrap fase3-wrap"><table>…</table></div> -->
+    <div id="tabla-fase3-hist-wrap"></div>
   </div>
 
-  <!-- Contenedor Fase 4 Semifinal -->
-  <div id="contenedor-fase4" style="display:none;">
-    <table id="tablaFase4">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Jugador</th>
-          <th>User</th>
-          <th>Ganó</th>
-          <th>Perdió</th>
-          <th>Etapa</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <!-- Vista: Semifinal (Fase 4) -->
+  <div id="vista-fase4" class="vista" style="display:none;">
+    <div class="tabla-scroll-wrap">
+      <table id="tablaFase4">
+        <thead>
+          <tr>
+            <th>#</th><th>Jugador</th><th>User</th>
+            <th>Ganó</th><th>Perdió</th><th>Etapa</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- Contenedor Final -->
-  <div id="contenedor-final" style="display:none;">
-    <table id="tablaFinal">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Jugador</th>
-          <th>User</th>
-          <th>Ganó</th>
-          <th>Perdió</th>
-          <th>Etapa</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <!-- Vista: Gran Final -->
+  <div id="vista-final" class="vista" style="display:none;">
+    <div class="tabla-scroll-wrap">
+      <table id="tablaFinal">
+        <thead>
+          <tr>
+            <th>#</th><th>Jugador</th><th>User</th>
+            <th>Ganó</th><th>Perdió</th><th>Etapa</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- ===== MODALES ===== -->
+  <!-- ══ MODALES ════════════════════════════════════════════ -->
 
-  <!-- Modal genérico clasificados -->
+  <!-- Modal clasificados / finalistas -->
   <div id="modalClasificados" class="modal-clash">
     <div class="modal-clash-inner">
       <div class="modal-clash-header">
@@ -141,7 +139,7 @@
     </div>
   </div>
 
-  <!-- Modal Campeón Final -->
+  <!-- Modal Campeón -->
   <div id="modalCampeon" class="modal-clash modal-campeon">
     <div class="modal-clash-inner campeon-inner">
       <div class="confetti-container" id="confettiContainer"></div>
@@ -154,7 +152,7 @@
       <div class="campeon-card">
         <div class="campeon-avatar">👤</div>
         <p id="campeonNombre" class="campeon-nombre"></p>
-        <p id="campeonUser" class="campeon-user"></p>
+        <p id="campeonUser"   class="campeon-user"></p>
       </div>
       <button id="cerrarModalCampeon" class="btn-modal-clash btn-campeon">🏆 ¡Gloria Eterna!</button>
     </div>
